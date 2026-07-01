@@ -1,0 +1,25 @@
+tabela,campo,tipo,chave,origem,uso_gerencial,observacao
+Dim_Roca,roca_id,texto,primaria,Observações 08_Cad_Rocas,integração entre módulos,Código ROC-001 a ROC-016
+Dim_Roca,roca,texto,não,Observações 08_Cad_Rocas,filtro e exibição,Não deve ser usado como única chave no futuro
+Dim_Roca,partner,texto,não,Observações 08_Cad_Rocas,agregação por parceiro,
+Fact_Producao_Mole,lot_id,texto,primária,Produção 02_Base_Cacau_Mole,controle de lotes,
+Fact_Producao_Mole,entry_date,data,não,Produção 02_Base_Cacau_Mole,séries mensais e idade do lote,
+Fact_Producao_Mole,boxes,número,não,Produção 02_Base_Cacau_Mole,volume de cacau mole,
+Fact_Producao_Mole,status,texto,não,Produção 02_Base_Cacau_Mole,lotes pendentes e baixados,
+Fact_Producao_Seco,lot_id,texto,estrangeira,Produção 03_Base_Cacau_Seco,vínculo com lote mole,
+Fact_Producao_Seco,dry_kg,número,não,Produção 03_Base_Cacau_Seco,produção seca,
+Fact_Producao_Seco,yield_kg_box,número,não,Produção 03_Base_Cacau_Seco,rendimento,
+Fact_Producao_Seco,drying_days,número,não,Produção 03_Base_Cacau_Seco,tempo de secagem,
+Fact_Servicos,service_id,texto,primária,Serviços 02_Base_Diarias,controle de lançamentos,
+Fact_Servicos,date,data,não,Serviços 02_Base_Diarias,séries mensais,
+Fact_Servicos,service,texto,não,Serviços 02_Base_Diarias,custo por serviço,
+Fact_Servicos,roca_id,texto,estrangeira,Correspondência com Dim_Roca,custo por roça,Gerado por normalização nesta versão
+Fact_Servicos,worker,texto,não,Serviços 02_Base_Diarias,uso de trabalhadores,
+Fact_Servicos,value,moeda,não,Serviços 02_Base_Diarias,custo registrado,N/A é tratado como ausência de valor
+Fact_Visitas,visit_id,texto,primária,Observações 02_Base_Visitas,controle de visitas,
+Fact_Visitas,date,data,não,Observações 02_Base_Visitas,cobertura e frequência,
+Fact_Visitas,recommended_return,data,não,Observações 02_Base_Visitas,programação de retorno,
+Fact_Acoes,action_id,texto,primária,Observações 04_Base_Acoes,controle de ações,Base vazia na auditoria
+Fact_Acoes,visit_id,texto,estrangeira,Observações 04_Base_Acoes,vínculo com visita,
+Fact_Acoes,deadline,data,não,Observações 04_Base_Acoes,atrasos e prioridades,
+Fact_Acoes,status,texto,não,Observações 04_Base_Acoes,cumprimento e pendências,

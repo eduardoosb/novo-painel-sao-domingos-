@@ -1,0 +1,68 @@
+DIMENSÕES
+
+Dim_Roca
+- roca_id: código estável, origem 08_Cad_Rocas
+- roca: nome Quadra-Roça
+- partner: parceiro associado
+- management_type: Fazenda ou Parceria
+- status: Ativa ou Inativa
+
+Dim_Parceiro
+- partner_id: código estável
+- partner: nome
+- status
+
+FATOS
+
+Fact_Producao_Mole
+- lot_id: chave do lote
+- entry_date
+- roca_id
+- partner
+- boxes
+- status
+- note
+- is_simulated
+- is_future
+
+Fact_Producao_Seco
+- lot_id: chave e vínculo com produção mole
+- drying_date
+- roca_id
+- source_boxes
+- dry_kg
+- yield_kg_box
+- drying_days
+- is_simulated
+- is_future
+
+Fact_Servicos
+- service_id
+- date
+- service
+- type
+- roca_id
+- worker
+- value
+- note
+
+Fact_Visitas
+- visit_id
+- date
+- roca_id
+- visitor
+- situation
+- evaluation
+- recommended_return
+
+Fact_Acoes
+- action_id
+- visit_id
+- roca_id
+- category
+- problem
+- agreement
+- responsible
+- deadline
+- priority
+- status

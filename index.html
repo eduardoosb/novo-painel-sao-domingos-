@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Farol Negócio, painel gerencial da Fazenda São Domingos." />
+  <title>Farol Negócio | Fazenda São Domingos</title>
+  <link rel="icon" href="assets/icon-farol.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Navegação principal">
+      <div class="brand-block">
+        <img src="assets/logo-farol.svg" alt="Farol Negócio" class="brand-logo" />
+      </div>
+
+      <nav class="nav-list">
+        <div class="nav-group">
+          <span class="nav-group-label">Negócio</span>
+          <button class="nav-item active" data-section="business" type="button"><span class="nav-icon">⌂</span><span>Painel Geral</span></button>
+          <button class="nav-item" data-section="farm-overview" type="button"><span class="nav-icon">◉</span><span>Visão da Fazenda</span></button>
+        </div>
+        <div class="nav-group">
+          <span class="nav-group-label">Operação</span>
+          <button class="nav-item" data-section="production" type="button"><span class="nav-icon">◒</span><span>Produção e Safra</span></button>
+          <button class="nav-item" data-section="services" type="button"><span class="nav-icon">◫</span><span>Serviços e Diárias</span></button>
+          <button class="nav-item" data-section="visits" type="button"><span class="nav-icon">◎</span><span>Visitas e Ações</span></button>
+          <button class="nav-item" data-section="efficiency" type="button"><span class="nav-icon">↗</span><span>Eficiência</span></button>
+          <button class="nav-item" data-section="stock" type="button"><span class="nav-icon">□</span><span>Estoque de Cacau</span></button>
+          <button class="nav-item" data-section="lots" type="button"><span class="nav-icon">▤</span><span>Lotes Pendentes</span></button>
+        </div>
+        <div class="nav-group">
+          <span class="nav-group-label">Inteligência</span>
+          <button class="nav-item" data-section="market" type="button"><span class="nav-icon">⌁</span><span>Mercado do Cacau</span></button>
+          <button class="nav-item" data-section="swot" type="button"><span class="nav-icon">▥</span><span>Matriz SWOT</span></button>
+        </div>
+        <div class="nav-group">
+          <span class="nav-group-label">Governança</span>
+          <button class="nav-item" data-section="quality" type="button"><span class="nav-icon">✓</span><span>Qualidade dos Dados</span></button>
+          <button class="nav-item" data-section="report" type="button"><span class="nav-icon">▦</span><span>Relatórios Simples</span></button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p class="eyebrow">Ambiente atual</p>
+        <strong>Protótipo integrado</strong>
+        <span>Dados simulados e registros futuros incluídos para testes.</span>
+        <small id="panelVersion">v5.0</small>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu">☰</button>
+        <div class="topbar-copy">
+          <p class="eyebrow">Empresa selecionada</p>
+          <h1 id="companyName">Fazenda São Domingos</h1>
+          <p class="topbar-subtitle">Leitura gerencial da operação rural e do negócio</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="button secondary" id="methodologyBtn" type="button">Notas metodológicas</button>
+          <button class="button secondary" id="updateBtn" type="button">Atualizar dados</button>
+          <button class="button primary" id="printBtn" type="button">Gerar relatório</button>
+        </div>
+      </header>
+
+      <section class="filter-shell" id="filterShell" hidden>
+        <div class="filter-bar card">
+          <div class="period-control" id="periodControl">
+            <button class="period-trigger" id="periodTrigger" type="button" aria-expanded="false" aria-controls="periodPopover">
+              <span class="filter-icon">▣</span>
+              <span class="filter-copy"><small>Período</small><strong id="periodTriggerLabel">Todo o histórico</strong></span>
+              <span class="chevron">⌄</span>
+            </button>
+            <div class="period-popover" id="periodPopover" hidden>
+              <div class="period-popover-head">
+                <div><small>Selecionar período</small><strong>Defina o recorte temporal</strong></div>
+                <button id="closePeriodPopover" type="button" aria-label="Fechar">×</button>
+              </div>
+              <div id="periodOptions" class="period-options"></div>
+            </div>
+          </div>
+
+          <label class="select-filter">
+            <span>Roça</span>
+            <select id="rocaFilter"></select>
+          </label>
+          <label class="select-filter">
+            <span>Parceiro</span>
+            <select id="partnerFilter"></select>
+          </label>
+          <button class="button ghost" id="clearFilters" type="button">Limpar filtros</button>
+        </div>
+        <div class="filter-context">
+          <span class="context-dot"></span>
+          <span id="dataPeriodLabel">Todo o histórico</span>
+          <span class="demo-note">Base de demonstração: simulados e datas futuras estão incluídos.</span>
+        </div>
+      </section>
+
+      <section class="content-section active" id="business" data-filtered="false" aria-labelledby="businessTitle">
+        <div class="section-heading">
+          <div><p class="eyebrow">Painel Geral do Negócio</p><h2 id="businessTitle">Como está o negócio agora?</h2></div>
+          <span class="status-pill demo">Modelo demonstrativo</span>
+        </div>
+
+        <section class="health-card card">
+          <div class="health-header">
+            <div>
+              <p class="eyebrow">Índice Gerencial do Negócio</p>
+              <h3><span id="businessHealthScore">78</span><small>/100</small></h3>
+            </div>
+            <div class="health-reading">
+              <strong id="businessHealthLabel">Estável</strong>
+              <span id="businessHealthSummary">Boa condição operacional de curto prazo, com produção regular e atenção concentrada em lotes pendentes e cobertura de visitas.</span>
+            </div>
+          </div>
+          <div class="health-scale" aria-label="Escala demonstrativa do índice gerencial">
+            <div class="health-marker" id="businessHealthMarker"><span></span></div>
+          </div>
+          <div class="scale-labels"><span>Crítica</span><span>Atenção</span><span>Estável</span><span>Saudável</span></div>
+          <div class="demo-disclaimer">O índice permanece como componente conceitual do protótipo. A metodologia definitiva será validada antes do uso operacional.</div>
+        </section>
+
+        <section class="metric-grid business-metrics" id="businessMetrics"></section>
+
+        <div class="dashboard-grid">
+          <section class="card chart-card">
+            <div class="card-heading">
+              <div><p class="eyebrow">Fluxo Operacional</p><h3>Projeção ilustrativa de caixa dos próximos 14 dias</h3></div>
+              <span class="demo-tag">Exemplo visual</span>
+            </div>
+            <div class="chart-wrap"><svg id="businessCashChart" viewBox="0 0 760 270" role="img" aria-label="Projeção demonstrativa de caixa"></svg></div>
+          </section>
+          <section class="card priorities-card">
+            <div class="card-heading"><div><p class="eyebrow">Prioridades da Semana</p><h3>O que merece atenção primeiro</h3></div></div>
+            <ol class="priority-list numbered" id="businessPriorityList"></ol>
+          </section>
+        </div>
+
+        <div class="business-lower-grid">
+          <section class="card market-snapshot">
+            <div class="card-heading"><div><p class="eyebrow">Pulso do Mercado</p><h3>Cacau, câmbio e preço regional</h3></div><button class="text-button" data-goto="market" type="button">Abrir inteligência de mercado</button></div>
+            <div class="ticker-grid" id="marketTickerPreview"></div>
+          </section>
+          <section class="card insight-panel">
+            <p class="eyebrow">Leitura Executiva</p>
+            <h3>O painel geral combina operação, finanças e ambiente externo</h3>
+            <p>Esta página preserva a proposta original do produto. Os dados financeiros e de mercado ainda são demonstrativos, enquanto produção, serviços, visitas e lotes já utilizam as bases consolidadas.</p>
+            <div class="callout neutral">A distinção entre dado observado e conteúdo demonstrativo permanece visível em cada componente.</div>
+          </section>
+        </div>
+      </section>
+
+      <section class="content-section" id="farm-overview" data-filtered="true" aria-labelledby="farmOverviewTitle">
+        <div class="section-heading">
+          <div><p class="eyebrow">Visão Geral da Fazenda</p><h2 id="farmOverviewTitle">O que os registros operacionais mostram?</h2></div>
+          <span class="status-pill" id="overviewStatus">Pontos de atenção</span>
+        </div>
+        <section class="metric-grid" id="overviewMetrics"></section>
+        <div class="dashboard-grid">
+          <section class="card chart-card">
+            <div class="card-heading"><div><p class="eyebrow">Evolução Mensal</p><h3>Produção, cacau seco e custos registrados</h3></div><span class="muted">Escalas independentes</span></div>
+            <div class="monthly-chart" id="monthlyChart"></div>
+          </section>
+          <section class="card priorities-card">
+            <div class="card-heading"><div><p class="eyebrow">Prioridades Operacionais</p><h3>Leitura orientada por regras</h3></div></div>
+            <ol class="priority-list" id="priorityList"></ol>
+          </section>
+        </div>
+        <section class="card table-card">
+          <div class="card-heading"><div><p class="eyebrow">Leitura Integrada</p><h3>Produção, custos, visitas e pendências por roça</h3></div></div>
+          <div class="table-wrap"><table><thead><tr><th>Roça</th><th>Parceiro</th><th>Caixas mole</th><th>Kg seco</th><th>Custo registrado</th><th>Visitas</th><th>Lotes pendentes</th></tr></thead><tbody id="integratedTable"></tbody></table></div>
+        </section>
+      </section>
+
+      <section class="content-section" id="production" data-filtered="true" aria-labelledby="productionTitle">
+        <div class="section-heading"><div><p class="eyebrow">Produção e Safra</p><h2 id="productionTitle">Acompanhamento dos lotes de cacau</h2></div></div>
+        <section class="metric-grid compact" id="productionMetrics"></section>
+        <div class="module-grid two-columns">
+          <section class="card"><div class="card-heading"><div><p class="eyebrow">Produção por Roça</p><h3>Caixas de cacau mole</h3></div></div><div class="rank-list" id="productionByRoca"></div></section>
+          <section class="card"><div class="card-heading"><div><p class="eyebrow">Rendimento Observado</p><h3>Kg seco por caixa</h3></div></div><div class="rank-list" id="yieldByRoca"></div></section>
+        </div>
+        <section class="card table-card">
+          <div class="card-heading"><div><p class="eyebrow">Baixas de Cacau Seco</p><h3>Lotes concluídos e rendimento registrado</h3></div><span class="muted" id="dryCaption"></span></div>
+          <div class="table-wrap"><table><thead><tr><th>ID</th><th>Secagem</th><th>Roça</th><th>Parceiro</th><th>Caixas origem</th><th>Kg seco</th><th>Rendimento</th><th>Dias</th></tr></thead><tbody id="dryLotsTable"></tbody></table></div>
+        </section>
+      </section>
+
+      <section class="content-section" id="services" data-filtered="true" aria-labelledby="servicesTitle">
+        <div class="section-heading"><div><p class="eyebrow">Serviços e Diárias</p><h2 id="servicesTitle">Onde se concentram os gastos registrados?</h2></div></div>
+        <section class="metric-grid compact" id="serviceMetrics"></section>
+        <div class="module-grid two-columns">
+          <section class="card"><div class="card-heading"><div><p class="eyebrow">Composição</p><h3>Custo por serviço</h3></div></div><div class="rank-list" id="costByService"></div></section>
+          <section class="card"><div class="card-heading"><div><p class="eyebrow">Distribuição</p><h3>Custo por roça</h3></div></div><div class="rank-list" id="costByRoca"></div></section>
+        </div>
+        <section class="card table-card">
+          <div class="card-heading"><div><p class="eyebrow">Registros</p><h3>Serviços e diárias lançados</h3></div></div>
+          <div class="table-wrap"><table><thead><tr><th>Data</th><th>Serviço</th><th>Tipo</th><th>Roça</th><th>Trabalhador</th><th>Valor</th><th>Observação</th></tr></thead><tbody id="servicesTable"></tbody></table></div>
+        </section>
+      </section>
+
+      <section class="content-section" id="visits" data-filtered="true" aria-labelledby="visitsTitle">
+        <div class="section-heading"><div><p class="eyebrow">Visitas e Ações</p><h2 id="visitsTitle">Acompanhamento das roças e acordos operacionais</h2></div></div>
+        <section class="metric-grid compact" id="visitMetrics"></section>
+        <div class="module-grid two-columns">
+          <section class="card table-card"><div class="card-heading"><div><p class="eyebrow">Cobertura</p><h3>Última visita por roça</h3></div></div><div class="table-wrap"><table><thead><tr><th>Roça</th><th>Parceiro</th><th>Última visita</th><th>Dias</th><th>Situação</th></tr></thead><tbody id="lastVisitTable"></tbody></table></div></section>
+          <section class="card table-card"><div class="card-heading"><div><p class="eyebrow">Ações Combinadas</p><h3>Pendências e prazos</h3></div></div><div class="table-wrap"><table><thead><tr><th>Ação</th><th>Roça</th><th>Responsável</th><th>Prazo</th><th>Status</th></tr></thead><tbody id="actionsTable"></tbody></table></div></section>
+        </div>
+        <section class="card table-card"><div class="card-heading"><div><p class="eyebrow">Histórico</p><h3>Visitas registradas</h3></div></div><div class="table-wrap"><table><thead><tr><th>Data</th><th>Roça</th><th>Parceiro</th><th>Visitante</th><th>Avaliação</th><th>Retorno recomendado</th><th>Observação</th></tr></thead><tbody id="visitsTable"></tbody></table></div></section>
+      </section>
+
+      <section class="content-section" id="efficiency" data-filtered="true" aria-labelledby="efficiencyTitle">
+        <div class="section-heading"><div><p class="eyebrow">Relação entre Bases</p><h2 id="efficiencyTitle">Eficiência operacional e comparabilidade</h2></div><span class="status-pill neutral">Leitura exploratória</span></div>
+        <div class="notice card"><strong>Critério de uso</strong><p>Os indicadores aparecem quando produção, custo e roça são comparáveis. O custo cobre apenas serviços e diárias, não o custo total da fazenda.</p></div>
+        <section class="metric-grid compact" id="efficiencyMetrics"></section>
+        <section class="card table-card"><div class="card-heading"><div><p class="eyebrow">Comparação</p><h3>Custo registrado e produção seca por roça</h3></div></div><div class="table-wrap"><table><thead><tr><th>Roça</th><th>Parceiro</th><th>Kg seco</th><th>Custo</th><th>Custo por kg</th><th>Caixas por lançamento com custo</th><th>Leitura</th></tr></thead><tbody id="efficiencyTable"></tbody></table></div></section>
+      </section>
+
+      <section class="content-section" id="stock" data-filtered="true" aria-labelledby="stockTitle">
+        <div class="section-heading"><div><p class="eyebrow">Estoque de Cacau</p><h2 id="stockTitle">Entradas, processamento e disponibilidade observada</h2></div><span class="status-pill demo">Estrutura em evolução</span></div>
+        <section class="metric-grid compact" id="stockMetrics"></section>
+        <div class="module-grid two-columns">
+          <section class="card chart-card"><div class="card-heading"><div><p class="eyebrow">Movimentação Física</p><h3>Entradas de cacau mole e baixas de cacau seco</h3></div></div><div class="monthly-chart" id="stockChart"></div></section>
+          <section class="card insight-panel"><p class="eyebrow">Limite Atual</p><h3>O saldo vendável ainda não pode ser calculado</h3><p>A base informa entradas de cacau mole e baixas de cacau seco, mas ainda não registra vendas, perdas, transferências ou saídas de estoque.</p><div class="callout neutral">O layout permanece pronto para receber a futura base de movimentação de estoque.</div></section>
+        </div>
+        <section class="card table-card"><div class="card-heading"><div><p class="eyebrow">Modelo de Movimentação</p><h3>Como o histórico de estoque será apresentado</h3></div><span class="demo-tag">Linhas ilustrativas</span></div><div class="table-wrap"><table><thead><tr><th>Data</th><th>Movimento</th><th>Lote</th><th>Quantidade</th><th>Unidade</th><th>Destino</th><th>Saldo</th></tr></thead><tbody id="stockExampleTable"></tbody></table></div></section>
+      </section>
+
+      <section class="content-section" id="lots" data-filtered="true" aria-labelledby="lotsTitle">
+        <div class="section-heading"><div><p class="eyebrow">Lotes Pendentes</p><h2 id="lotsTitle">Conferência, secagem e baixa dos lotes</h2></div><span class="status-pill" id="lotsStatus">Em acompanhamento</span></div>
+        <section class="metric-grid compact" id="lotMetrics"></section>
+        <section class="card table-card"><div class="card-heading"><div><p class="eyebrow">Pendências</p><h3>Registros ainda sem baixa de cacau seco</h3></div><span class="muted" id="pendingCaption"></span></div><div class="table-wrap"><table><thead><tr><th>ID</th><th>Entrada</th><th>Roça</th><th>Parceiro</th><th>Caixas</th><th>Dias em aberto</th><th>Observação</th></tr></thead><tbody id="pendingLotsTable"></tbody></table></div></section>
+      </section>
+
+      <section class="content-section" id="market" data-filtered="false" aria-labelledby="marketTitle">
+        <div class="section-heading"><div><p class="eyebrow">Inteligência de Mercado</p><h2 id="marketTitle">Commodities, câmbio e notícias do cacau</h2></div><span class="status-pill demo">Conteúdo demonstrativo</span></div>
+        <div class="demo-banner"><strong>Prévia de integração.</strong> As cotações e manchetes abaixo são exemplos de interface. A versão operacional deverá conectar fontes confiáveis e registrar horário, origem e defasagem de cada dado.</div>
+        <section class="ticker-grid large" id="marketTickers"></section>
+        <div class="module-grid market-grid">
+          <section class="card chart-card"><div class="card-heading"><div><p class="eyebrow">Cacau Futuro</p><h3>Série ilustrativa de 30 dias</h3></div><span class="demo-tag">Sem cotação ao vivo</span></div><div class="chart-wrap"><svg id="marketChart" viewBox="0 0 760 270" role="img" aria-label="Série demonstrativa do preço do cacau"></svg></div></section>
+          <section class="card"><div class="card-heading"><div><p class="eyebrow">Radar de Notícias</p><h3>Temas que podem afetar a operação</h3></div></div><div class="news-list" id="newsList"></div></section>
+        </div>
+      </section>
+
+      <section class="content-section" id="swot" data-filtered="false" aria-labelledby="swotTitle">
+        <div class="section-heading"><div><p class="eyebrow">Matriz SWOT Trimestral</p><h2 id="swotTitle">Leitura estratégica da Fazenda São Domingos</h2></div><span class="status-pill demo">Modelo para validação</span></div>
+        <section class="swot-grid" id="swotGrid"></section>
+      </section>
+
+      <section class="content-section" id="quality" data-filtered="true" aria-labelledby="qualityTitle">
+        <div class="section-heading"><div><p class="eyebrow">Governança</p><h2 id="qualityTitle">Qualidade, cobertura e limitações dos dados</h2></div></div>
+        <section class="metric-grid compact" id="qualityMetrics"></section>
+        <div class="module-grid two-columns">
+          <section class="card"><div class="card-heading"><div><p class="eyebrow">Inconsistências Identificadas</p><h3>O que precisa ser corrigido nas fontes</h3></div></div><ul class="issue-list" id="qualityIssues"></ul></section>
+          <section class="card"><div class="card-heading"><div><p class="eyebrow">Arquivos Utilizados</p><h3>Rastreabilidade da atualização</h3></div></div><dl class="source-list" id="sourceList"></dl></section>
+        </div>
+      </section>
+
+      <section class="content-section" id="report" data-filtered="true" aria-labelledby="reportTitle">
+        <div class="section-heading"><div><p class="eyebrow">Relatórios Simples</p><h2 id="reportTitle">Síntese gerencial do período selecionado</h2></div><button class="button primary" id="reportPrintBtn" type="button">Imprimir ou salvar em PDF</button></div>
+        <article class="card report-preview" id="reportPreview"><div class="report-cover"><img src="assets/logo-farol.svg" alt="Farol Negócio" /><div><p class="eyebrow">Relatório Gerencial</p><h3>Fazenda São Domingos</h3><span id="reportDate"></span></div></div><div id="reportBody"></div></article>
+      </section>
+    </main>
+
+    <aside class="assistant-panel" aria-label="Assistente Clara">
+      <div class="assistant-card">
+        <div class="assistant-header"><div class="assistant-avatar">C</div><div><p class="eyebrow">Assistente Interna</p><h2>Clara</h2></div></div>
+        <p class="assistant-intro">Leitura prática dos dados da fazenda e do protótipo gerencial.</p>
+        <div class="assistant-messages" id="assistantMessages" aria-live="polite"></div>
+        <div class="assistant-actions">
+          <button class="quick-action" data-question="summary" type="button">Resumo da fazenda</button>
+          <button class="quick-action" data-question="production" type="button">Produção</button>
+          <button class="quick-action" data-question="costs" type="button">Custos</button>
+          <button class="quick-action" data-question="visits" type="button">Visitas</button>
+          <button class="quick-action" data-question="priorities" type="button">Prioridades</button>
+        </div>
+        <form class="assistant-form" id="assistantForm"><label for="assistantInput">Pergunte à Clara</label><div class="input-row"><input id="assistantInput" type="text" placeholder="Ex.: qual roça teve maior custo?" autocomplete="off" /><button type="submit">Enviar</button></div></form>
+        <small class="assistant-note">A Clara utiliza regras estruturadas nesta versão e não altera os dados.</small>
+      </div>
+    </aside>
+  </div>
+
+  <dialog class="modal" id="methodologyModal">
+    <div class="modal-heading"><div><p class="eyebrow">Notas Metodológicas</p><h2>Como interpretar o painel</h2></div><button class="modal-close" data-close="methodologyModal" type="button" aria-label="Fechar">×</button></div>
+    <div class="modal-body">
+      <h3>Dados observados</h3><p>Produção, serviços, diárias, visitas e lotes são extraídos das planilhas consolidadas. Nesta versão de testes, registros marcados como simulados e datas futuras estão incluídos.</p>
+      <h3>Componentes demonstrativos</h3><p>Caixa, margem, projeção financeira, cotações de mercado, notícias e o índice gerencial permanecem como exemplos visuais. Eles não devem ser interpretados como dados reais da fazenda.</p>
+      <h3>Eficiência</h3><p>O custo por kg divide apenas os valores monetários de serviços e diárias pelos quilogramas secos da mesma roça e período. O indicador não representa o custo total.</p>
+      <h3>Índice gerencial</h3><p>O índice 78/100 foi mantido para preservar o conceito aprovado no protótipo. A metodologia definitiva deverá explicitar componentes, pesos, tratamento de dados ausentes e limites.</p>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="updateModal">
+    <div class="modal-heading"><div><p class="eyebrow">Atualização das Bases</p><h2>Como atualizar o painel</h2></div><button class="modal-close" data-close="updateModal" type="button" aria-label="Fechar">×</button></div>
+    <div class="modal-body"><p>Substitua os três arquivos da pasta <strong>bases</strong> pelas versões mais recentes, preservando os nomes, e execute <strong>ATUALIZAR_DADOS.bat</strong>. O processo gera novamente o arquivo consolidado sem alterar as planilhas originais.</p><div class="update-steps"><span>1</span><p>Copiar as planilhas atualizadas para a pasta <strong>bases</strong>.</p><span>2</span><p>Executar <strong>ATUALIZAR_DADOS.bat</strong>.</p><span>3</span><p>Reabrir ou atualizar esta página no navegador.</p></div></div>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="data/fazenda_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+Esta pasta contém as três planilhas operacionais utilizadas pelo painel.
+
+Para atualizar os dados, substitua os arquivos preservando os nomes esperados pelo ATUALIZAR_DADOS.bat e execute o atualizador.
+
+As planilhas XLSM não são alteradas pelo processo de consolidação.
