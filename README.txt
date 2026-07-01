@@ -38,3 +38,7 @@ O atualizador usa apenas a biblioteca padrão do Python e não altera os arquivo
 
 8. DOCUMENTAÇÃO
 Consulte a pasta docs para o diagnóstico técnico, o modelo de dados, o dicionário preliminar e o registro das alterações da versão 5.0.
+
+
+ADAPTAÇÃO PARA IPHONE 16
+A versão 6 foi revisada para o viewport de 393 x 852 pontos, com áreas seguras, navegação inferior, menu lateral, Clara em painel móvel, filtros em folha inferior, tabelas em cartões e controles de toque com pelo menos 44 pontos.

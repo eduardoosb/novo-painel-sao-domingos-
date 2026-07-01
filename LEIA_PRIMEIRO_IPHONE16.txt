@@ -1,0 +1,13 @@
+FAROL NEGÓCIO V6.0 — IPHONE 16
+
+A interface móvel foi ajustada para o viewport de referência de 393 x 852 pontos.
+
+Principais controles no celular:
+- Menu: abre toda a navegação do painel.
+- Negócio: retorna ao Painel Geral.
+- Fazenda: abre a Visão Geral da Fazenda.
+- Filtros: leva aos filtros operacionais; quando necessário, abre primeiro a Visão da Fazenda.
+- Clara: abre a assistente em um painel inferior.
+
+O painel continua sendo aberto por ABRIR_PAINEL.bat ou diretamente pelo arquivo index.html.
+A versão desktop foi preservada.

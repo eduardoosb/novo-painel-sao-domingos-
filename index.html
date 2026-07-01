@@ -2,7 +2,10 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d1b2a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="description" content="Farol Negócio, painel gerencial da Fazenda São Domingos." />
   <title>Farol Negócio | Fazenda São Domingos</title>
   <link rel="icon" href="assets/icon-farol.svg" type="image/svg+xml" />
@@ -13,6 +16,7 @@
     <aside class="sidebar" id="sidebar" aria-label="Navegação principal">
       <div class="brand-block">
         <img src="assets/logo-farol.svg" alt="Farol Negócio" class="brand-logo" />
+        <button class="sidebar-close" id="sidebarClose" type="button" aria-label="Fechar menu">×</button>
       </div>
 
       <nav class="nav-list">
@@ -49,6 +53,7 @@
         <small id="panelVersion">v5.0</small>
       </div>
     </aside>
+    <button class="mobile-backdrop" id="mobileBackdrop" type="button" aria-label="Fechar painel aberto" hidden></button>
 
     <main class="main-panel">
       <header class="topbar">
@@ -264,9 +269,9 @@
       </section>
     </main>
 
-    <aside class="assistant-panel" aria-label="Assistente Clara">
+    <aside class="assistant-panel" id="assistantPanel" aria-label="Assistente Clara">
       <div class="assistant-card">
-        <div class="assistant-header"><div class="assistant-avatar">C</div><div><p class="eyebrow">Assistente Interna</p><h2>Clara</h2></div></div>
+        <div class="assistant-header"><div class="assistant-avatar">C</div><div><p class="eyebrow">Assistente Interna</p><h2>Clara</h2></div><button class="assistant-close" id="assistantClose" type="button" aria-label="Fechar Clara">×</button></div>
         <p class="assistant-intro">Leitura prática dos dados da fazenda e do protótipo gerencial.</p>
         <div class="assistant-messages" id="assistantMessages" aria-live="polite"></div>
         <div class="assistant-actions">
@@ -280,6 +285,14 @@
         <small class="assistant-note">A Clara utiliza regras estruturadas nesta versão e não altera os dados.</small>
       </div>
     </aside>
+
+    <nav class="mobile-dock" id="mobileDock" aria-label="Atalhos do painel">
+      <button type="button" data-mobile-action="menu" aria-label="Abrir menu"><span class="dock-icon">☰</span><span>Menu</span></button>
+      <button type="button" data-mobile-section="business" aria-label="Abrir painel geral"><span class="dock-icon">⌂</span><span>Negócio</span></button>
+      <button type="button" data-mobile-section="farm-overview" aria-label="Abrir visão da fazenda"><span class="dock-icon">◉</span><span>Fazenda</span></button>
+      <button type="button" data-mobile-action="filters" aria-label="Abrir filtros"><span class="dock-icon">▣</span><span>Filtros</span></button>
+      <button type="button" data-mobile-action="assistant" aria-label="Abrir assistente Clara"><span class="dock-icon">C</span><span>Clara</span></button>
+    </nav>
   </div>
 
   <dialog class="modal" id="methodologyModal">

@@ -370,7 +370,7 @@ def main() -> None:
     payload = {
         "meta": {
             "company": "Fazenda São Domingos",
-            "panel_version": "5.0",
+            "panel_version": "6.0",
             "generated_at": datetime.now().isoformat(timespec="seconds"),
             "as_of": as_of.isoformat(),
             "sources": {

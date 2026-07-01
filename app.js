@@ -54,7 +54,7 @@
     "visitMetrics", "lastVisitTable", "actionsTable", "visitsTable", "efficiencyMetrics", "efficiencyTable", "stockMetrics", "stockChart", "stockExampleTable",
     "lotMetrics", "lotsStatus", "pendingLotsTable", "pendingCaption", "marketTickerPreview", "marketTickers", "newsList", "swotGrid", "qualityMetrics", "qualityIssues", "sourceList",
     "assistantMessages", "assistantForm", "assistantInput", "reportDate", "reportBody", "methodologyModal", "updateModal", "methodologyBtn", "updateBtn", "printBtn",
-    "reportPrintBtn", "menuToggle", "sidebar", "businessMetrics", "businessPriorityList", "businessCashChart", "businessHealthMarker", "marketChart"
+    "reportPrintBtn", "menuToggle", "sidebar", "sidebarClose", "mobileBackdrop", "assistantPanel", "assistantClose", "mobileDock", "businessMetrics", "businessPriorityList", "businessCashChart", "businessHealthMarker", "marketChart"
   ];
   const els = Object.fromEntries(ids.map(id => [id, document.getElementById(id)]));
 
@@ -65,6 +65,7 @@
     els.panelVersion.textContent = `v${data.meta.panel_version || "5.0"}`;
     populateFilters();
     bindEvents();
+    setupVisualViewport();
     renderAll();
     seedAssistant();
     switchSection("business", false);
@@ -106,6 +107,8 @@
       const willOpen = els.periodPopover.hidden;
       els.periodPopover.hidden = !willOpen;
       els.periodTrigger.setAttribute("aria-expanded", String(willOpen));
+      document.body.classList.toggle("period-sheet-open", willOpen);
+      updateMobileBackdrop();
     });
     els.closePeriodPopover.addEventListener("click", closePeriodPopover);
     els.periodOptions.addEventListener("click", event => {
@@ -120,7 +123,7 @@
       if (!els.periodControl.contains(event.target)) closePeriodPopover();
     });
     document.addEventListener("keydown", event => {
-      if (event.key === "Escape") closePeriodPopover();
+      if (event.key === "Escape") closeMobileOverlays();
     });
 
     els.rocaFilter.addEventListener("change", () => {
@@ -148,7 +151,26 @@
 
     els.printBtn.addEventListener("click", () => { switchSection("report"); setTimeout(() => window.print(), 100); });
     els.reportPrintBtn.addEventListener("click", () => window.print());
-    els.menuToggle.addEventListener("click", () => els.sidebar.classList.toggle("open"));
+    els.menuToggle.addEventListener("click", openSidebar);
+    els.sidebarClose.addEventListener("click", closeSidebar);
+    els.assistantClose.addEventListener("click", closeAssistant);
+    els.mobileBackdrop.addEventListener("click", closeMobileOverlays);
+    els.mobileDock.addEventListener("click", event => {
+      const button = event.target.closest("button");
+      if (!button) return;
+      if (button.dataset.mobileSection) {
+        switchSection(button.dataset.mobileSection);
+        return;
+      }
+      if (button.dataset.mobileAction === "menu") openSidebar();
+      if (button.dataset.mobileAction === "assistant") openAssistant();
+      if (button.dataset.mobileAction === "filters") openMobileFilters();
+    });
+    window.addEventListener("resize", () => {
+      setupVisualViewport();
+      if (window.innerWidth > 960) closeMobileOverlays();
+      renderResponsiveCharts();
+    }, { passive: true });
 
     document.querySelectorAll(".quick-action").forEach(button => button.addEventListener("click", () => askClara(button.dataset.question, button.textContent)));
     els.assistantForm.addEventListener("submit", event => {
@@ -163,6 +185,71 @@
   function closePeriodPopover() {
     els.periodPopover.hidden = true;
     els.periodTrigger.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("period-sheet-open");
+    updateMobileBackdrop();
+  }
+
+  function openSidebar() {
+    closeAssistant();
+    closePeriodPopover();
+    els.sidebar.classList.add("open");
+    document.body.classList.add("sidebar-open");
+    updateMobileBackdrop();
+  }
+
+  function closeSidebar() {
+    els.sidebar.classList.remove("open");
+    document.body.classList.remove("sidebar-open");
+    updateMobileBackdrop();
+  }
+
+  function openAssistant() {
+    closeSidebar();
+    closePeriodPopover();
+    els.assistantPanel.classList.add("open");
+    document.body.classList.add("assistant-open");
+    updateMobileBackdrop();
+  }
+
+  function closeAssistant() {
+    els.assistantPanel.classList.remove("open");
+    document.body.classList.remove("assistant-open");
+    updateMobileBackdrop();
+  }
+
+  function closeMobileOverlays() {
+    els.sidebar.classList.remove("open");
+    els.assistantPanel.classList.remove("open");
+    els.periodPopover.hidden = true;
+    els.periodTrigger.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("sidebar-open", "assistant-open", "period-sheet-open");
+    updateMobileBackdrop();
+  }
+
+  function updateMobileBackdrop() {
+    const active = window.innerWidth <= 960 && (els.sidebar.classList.contains("open") || els.assistantPanel.classList.contains("open") || !els.periodPopover.hidden);
+    els.mobileBackdrop.hidden = !active;
+    document.body.classList.toggle("mobile-overlay-open", active);
+  }
+
+  function openMobileFilters() {
+    if (!operationalSectionIds.has(state.section)) switchSection("farm-overview", false);
+    closeMobileOverlays();
+    requestAnimationFrame(() => {
+      els.filterShell.scrollIntoView({ behavior: "smooth", block: "start" });
+      els.filterShell.classList.add("filter-highlight");
+      setTimeout(() => els.filterShell.classList.remove("filter-highlight"), 900);
+    });
+  }
+
+  function setupVisualViewport() {
+    const viewport = window.visualViewport;
+    const height = viewport ? viewport.height : window.innerHeight;
+    document.documentElement.style.setProperty("--visual-viewport-height", `${height}px`);
+    if (viewport && !viewport.__farolBound) {
+      viewport.addEventListener("resize", setupVisualViewport, { passive: true });
+      viewport.__farolBound = true;
+    }
   }
 
   function resetFilters() {
@@ -190,7 +277,8 @@
     document.querySelectorAll(".nav-item").forEach(button => button.classList.toggle("active", button.dataset.section === sectionId));
     document.querySelectorAll(".content-section").forEach(section => section.classList.toggle("active", section.id === sectionId));
     els.filterShell.hidden = !operationalSectionIds.has(sectionId);
-    els.sidebar.classList.remove("open");
+    closeMobileOverlays();
+    document.querySelectorAll("[data-mobile-section]").forEach(button => button.classList.toggle("active", button.dataset.mobileSection === sectionId));
     if (scroll) window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -210,6 +298,8 @@
     renderSwot(globalView);
     renderQuality();
     renderReport(view);
+    annotateTablesForMobile();
+    renderResponsiveCharts();
   }
 
   function getView() {
@@ -774,11 +864,31 @@
     els.assistantMessages.scrollTop = els.assistantMessages.scrollHeight;
   }
 
+  function annotateTablesForMobile() {
+    document.querySelectorAll("table").forEach(table => {
+      const labels = [...table.querySelectorAll("thead th")].map(cell => cell.textContent.trim());
+      table.querySelectorAll("tbody tr").forEach(row => {
+        const cells = [...row.children];
+        if (cells.length === 1 && cells[0].hasAttribute("colspan")) return;
+        cells.forEach((cell, index) => {
+          cell.dataset.label = labels[index] || "Detalhe";
+        });
+      });
+    });
+  }
+
+  function renderResponsiveCharts() {
+    renderSvgLine(els.businessCashChart, DEMO.cashSeries, DEMO.cashLabels, compactMoney, { area: true, finalDot: true });
+    renderSvgLine(els.marketChart, DEMO.marketSeries, DEMO.marketLabels, value => `US$ ${formatNumber(value)}`, { area: true, finalDot: true });
+  }
+
   function renderSvgLine(svg, values, labels, formatter, options = {}) {
     if (!svg || !values.length) return;
-    const width = 760;
-    const height = 270;
-    const pad = { top: 25, right: 28, bottom: 43, left: 70 };
+    const mobile = window.innerWidth <= 640;
+    const width = mobile ? 420 : 760;
+    const height = mobile ? 250 : 270;
+    const pad = mobile ? { top: 22, right: 18, bottom: 40, left: 58 } : { top: 25, right: 28, bottom: 43, left: 70 };
+    svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
     const minValue = Math.min(...values);
     const maxValue = Math.max(...values);
     const spread = Math.max(maxValue - minValue, 1);
@@ -793,10 +903,10 @@
       const yy = pad.top + i * ((height - pad.top - pad.bottom) / 4);
       const labelValue = high - i * ((high - low) / 4);
       grid += `<line x1="${pad.left}" y1="${yy}" x2="${width - pad.right}" y2="${yy}" stroke="rgba(13,27,42,.08)" />`;
-      grid += `<text x="${pad.left - 10}" y="${yy + 4}" text-anchor="end" font-size="11" fill="#667085">${escapeHtml(formatter(labelValue))}</text>`;
+      grid += `<text x="${pad.left - 8}" y="${yy + 4}" text-anchor="end" font-size="${mobile ? 12 : 11}" fill="#667085">${escapeHtml(formatter(labelValue))}</text>`;
     }
-    const labelStep = Math.max(Math.ceil(labels.length / 6), 1);
-    const xLabels = labels.map((label, index) => (index === 0 || index === labels.length - 1 || index % labelStep === 0) ? `<text x="${x(index)}" y="${height - 15}" text-anchor="middle" font-size="11" fill="#667085">${escapeHtml(label)}</text>` : "").join("");
+    const labelStep = Math.max(Math.ceil(labels.length / (mobile ? 3 : 6)), 1);
+    const xLabels = labels.map((label, index) => (index === 0 || index === labels.length - 1 || index % labelStep === 0) ? `<text x="${x(index)}" y="${height - 14}" text-anchor="middle" font-size="${mobile ? 12 : 11}" fill="#667085">${escapeHtml(label)}</text>` : "").join("");
     const lastIndex = values.length - 1;
     svg.innerHTML = `
       <defs>
